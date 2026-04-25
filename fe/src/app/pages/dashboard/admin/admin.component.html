@@ -1,0 +1,67 @@
+<div class="flex h-screen overflow-hidden bg-slate-100">
+  <nav
+    class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-white border-r border-slate-200 z-50"
+  >
+    <div class="flex flex-col h-full py-6">
+      <div class="px-8 mb-8 flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-linear-to-br from-blue-700 to-blue-500 flex items-center justify-center text-white shadow-sm"
+        >
+          H
+        </div>
+
+        <div>
+          <h1 class="font-black text-blue-900 text-sm">The Sanctuary</h1>
+          <p class="text-xs text-slate-500">Hospital Management</p>
+        </div>
+      </div>
+
+      <div class="flex-1 space-y-1 px-4">
+        <a
+          routerLink="/admin/dashboard"
+          [routerLinkActiveOptions]="{ exact: true }"
+          routerLinkActive="text-blue-600 bg-slate-100"
+          class="block px-4 py-3 rounded-full text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-slate-100 transition-all"
+        >
+          Dashboard
+        </a>
+
+        <a
+          routerLink="/admin/management"
+          [routerLinkActiveOptions]="{ exact: true }"
+          routerLinkActive="text-blue-600 bg-slate-100"
+          class="block px-4 py-3 rounded-full text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-slate-100 transition-all"
+        >
+          User Management
+        </a>
+      </div>
+
+      <div class="mt-auto px-4 pb-4 space-y-3">
+        <div class="text-sm text-slate-600 hover:text-red-600 cursor-pointer">
+          Logout
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-1 md:ml-64 flex flex-col min-w-0">
+    <header
+      class="sticky top-0 z-40 bg-white shadow-sm px-6 py-3 flex justify-end items-center"
+    >
+      <div class="flex items-center gap-3">
+        <div
+          class="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100"
+        >
+          <img
+            src="https://i.pravatar.cc/40"
+            class="w-8 h-8 rounded-full"
+            alt="profile"
+          />
+          <span class="text-sm font-semibold hidden sm:block">Profile</span>
+        </div>
+      </div>
+    </header>
+
+    <router-outlet></router-outlet>
+  </main>
+</div>

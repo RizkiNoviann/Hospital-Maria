@@ -1,0 +1,18 @@
+# Frontend
+fe/node_modules
+fe/dist
+fe/.angular
+
+# Backend
+be/bin
+be/tmp
+
+# Env
+.env
+
+# VSCode
+.vscode
+
+# OS
+.DS_Store
+Thumbs.db

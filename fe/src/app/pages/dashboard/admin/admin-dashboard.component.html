@@ -1,0 +1,90 @@
+<section class="p-6 md:p-10 space-y-8">
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-800">Dashboard</h1>
+      <p class="text-sm text-slate-500">
+        Real-time operational status for The Sanctuary.
+      </p>
+    </div>
+
+    <div
+      class="text-sm font-medium text-slate-500 bg-white rounded-lg px-4 py-2 shadow-sm border border-slate-200"
+    >
+      Last updated: Just now
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+    <div
+      *ngFor="let stat of stats"
+      class="bg-white rounded-xl shadow-sm border border-slate-200 p-5"
+    >
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-2">
+        {{ stat.label }}
+      </p>
+      <p class="text-3xl font-bold text-slate-800">{{ stat.value }}</p>
+      <p class="text-sm text-slate-500 mt-1">{{ stat.detail }}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+    <div
+      class="xl:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 p-6"
+    >
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold text-slate-800">Clinic Status Overview</h2>
+        <button class="text-sm font-medium text-blue-700 hover:underline">
+          View Details
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div
+          *ngFor="let status of departmentStatus"
+          class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-lg border border-slate-200 p-4"
+        >
+          <div>
+            <p class="text-base font-semibold text-slate-800">
+              {{ status.department }}
+            </p>
+            <p class="text-sm text-slate-500">{{ status.team }}</p>
+          </div>
+
+          <div class="flex items-center gap-6 text-sm">
+            <div>
+              <p class="text-slate-500">Queue</p>
+              <p class="font-semibold text-slate-700">
+                {{ status.queue }} waiting
+              </p>
+            </div>
+            <div>
+              <p class="text-slate-500">Est. Wait</p>
+              <p class="font-semibold text-slate-700">{{ status.waitTime }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-xl font-bold text-slate-800 mb-4">System Alerts</h2>
+
+      <div class="space-y-4">
+        <div
+          *ngFor="let alert of alerts"
+          class="rounded-lg bg-slate-50 border border-slate-200 p-4"
+        >
+          <p
+            class="text-xs uppercase tracking-wide font-semibold text-slate-500"
+          >
+            {{ alert.title }}
+          </p>
+          <p class="text-sm font-medium text-slate-700 mt-1">
+            {{ alert.message }}
+          </p>
+          <p class="text-xs text-slate-500 mt-2">{{ alert.time }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
